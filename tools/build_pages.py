@@ -22,7 +22,7 @@ FOOTER = """<footer>
       <a class="brand" href="/" aria-label="Lanier Leash home"><img class="mark" src="/img/icons/lanier-leash-emblem-96.webp" alt="" width="46" height="46"><span class="wm"><b>Lanier<i>Leash</i></b></span></a>
       <p style="margin-top:14px;max-width:36ch">A free weekly email of dog events and dog-friendly places around Cumming, Lake Lanier and north metro Atlanta.</p>
     </div>
-    <div><h4>Explore</h4><ul><li><a href="/events/">Events</a></li><li><a href="/places/">Places</a></li><li><a href="/pack/">The pack</a></li><li><a href="/dog-of-the-month/">Dog of the Month</a></li><li><a href="/lost-found/">Lost &amp; found</a></li><li><a href="/issue/">This week's email</a></li></ul></div>
+    <div><h4>Explore</h4><ul><li><a href="/events/">Events</a></li><li><a href="/places/">Places</a></li><li><a href="/dog-friendly/">Places by town</a></li><li><a href="/pack/">The pack</a></li><li><a href="/dog-of-the-month/">Dog of the Month</a></li><li><a href="/lost-found/">Lost &amp; found</a></li><li><a href="/issue/">This week's email</a></li></ul></div>
     <div><h4>Help</h4><ul><li><a href="/adopt/">Adopt or foster</a></li><li><a href="/vet-care/">Low-cost vet care</a></li><li><a href="/services/">Groomers &amp; trainers</a></li><li><a href="/tips/">Owner tips</a></li><li><a href="/places/#how-we-check">How we check</a></li></ul></div>
     <div><h4>Lanier Leash</h4><ul><li><a href="/#top">Join free</a></li><li><a href="/about/">About</a></li><li><a href="/advertise/">Advertise</a></li><li><a href="/submit/">Send us something</a></li><li><a href="/manage/">Manage your email</a></li><li><a href="/privacy/">Privacy</a></li></ul></div>
   </div>
@@ -219,7 +219,7 @@ def vetcare():
     body = hero("Low-cost vet care", "Affordable vet care near Lake Lanier",
                 "Nonprofit clinics, low-cost spay and neuter, vaccine clinics, pet food pantries and help with vet bills around Cumming, Gainesville and north metro Atlanta. <a href='#emergency'>Emergency vets</a> are first.") + '<section class="blk srchblk"><div class="wrap">' + search_bar("Search clinics, towns, spay, vaccines", "Search vet care", "/submit/?type=place&category=other") + '</div></section>' + emergency_section() + '<section class="blk ptsec"><div class="wrap"><div class="ptwrap" id="partners" hidden></div></div></section>' + "".join(out) + \
         f'<section class="blk"><div class="wrap"><p class="note">Checked {CHECKED}. Prices are from each clinic\'s own price list and change often, so confirm when you book. For an emergency, call your vet or one of the <a href="#emergency">emergency hospitals above</a> right away.</p></div></section>'
-    return shell("/vet-care/", "Low-cost vet care, spay and neuter near Cumming, GA · Lanier Leash",
+    return shell("/vet-care/", "Low-cost vet care and spay/neuter near Cumming, GA",
                  "Affordable vet clinics, low-cost spay and neuter, vaccine clinics, pet food pantries and vet bill help near Cumming, Gainesville and north metro Atlanta.", body, DIST_JS + SEARCH_JS + partner_js(["vet"]) + '<script src="/assets/orgfeedback.js" defer></script>')
 
 
@@ -340,7 +340,7 @@ def services():
   </div>
   <div class="joincard" style="margin-top:30px;max-width:560px"><b>Run a dog business near the lake?</b><p>Featured partners get their own page here and a mention in the first Thursday email each month.</p><a class="btn btn-coral" href="/advertise/#partners">""" + ic("u-heart") + """Become a partner</a></div>
 </div></section>"""
-    return shell("/services/", "Dog groomers, trainers and daycare near Cumming, GA · Lanier Leash",
+    return shell("/services/", "Dog groomers, trainers and daycare near Cumming, GA",
                  "Dog groomers, mobile groomers, trainers, daycare and boarding near Cumming, Lake Lanier and north metro Atlanta, with addresses, phones and services.", body, DIST_JS + SEARCH_JS + partner_js(["groomer", "trainer", "daycare", "other"], 6))
 
 
@@ -494,6 +494,54 @@ if __name__ == "__main__":
         s = f.read_text(encoding="utf-8")
         n = re.sub(r"<footer>.*?</footer>", lambda m: FOOTER, s, count=1, flags=re.S)
         if n != s: f.write_text(n, encoding="utf-8"); print("footer", f.parent.name)
+    # "Browse by town" links (same towns as /dog-friendly/: 4 or more dog-friendly places).
+    rows = list(csv.DictReader(open(ROOT / "data/places.csv", encoding="utf-8")))
+    cnt = {}
+    for r in rows:
+        if r.get("status") == "nodogs" or not r.get("town"): continue
+        t = re.sub(r"\s*\(.*\)\s*$", "", r["town"]).strip(); cnt[t] = cnt.get(t, 0) + 1
+    tw = sorted([t for t in cnt if cnt[t] >= 4], key=lambda t: -cnt[t])
+    slug = lambda t: re.sub(r"[^a-z0-9]+", "-", t.lower().replace("&", "and")).strip("-")
+    block = '<!--towns--><p class="townlinks"><b>By town:</b> ' + " ".join(f'<a class="chip" href="/dog-friendly/{slug(t)}/">{esc(t)}</a>' for t in tw) + '</p><!--/towns-->'
+    for f in (ROOT / "places/index.html", ROOT / "index.html"):
+        s = f.read_text(encoding="utf-8")
+        n = re.sub(r"<!--towns-->.*?<!--/towns-->", lambda m: block, s, flags=re.S)
+        if n != s: f.write_text(n, encoding="utf-8"); print("towns", f.parent.name or "home")
+    # llms.txt: a plain map of the site for AI assistants and search tools (https://llmstxt.org).
+    LLMS = f"""# Lanier Leash
+
+> A free local guide to dog-friendly places and events around Cumming, Lake Lanier and north metro Atlanta, Georgia. Every place lists its dog rule, where the rule came from, and the date it was last checked. A free email goes out every Thursday with the weekend's dog events near the reader's ZIP.
+
+Coverage: Forsyth, Hall, Dawson, north Gwinnett, north Fulton and nearby parts of Cherokee and Lumpkin counties. Run from Cumming, GA. Contact: hello@lanierleash.com.
+
+How the dog rules are labeled:
+- Official rule: posted on the place's own website or by the agency that runs it.
+- Venue confirmed: the business or park told us directly.
+- Readers say yes: enough readers reported visiting with their dog.
+- Unconfirmed: only found on a third-party site; call ahead.
+- Dogs not allowed: listed so people don't make the drive.
+
+## Places
+- [All dog-friendly places with a map](https://lanierleash.com/places/): restaurants, breweries, wineries, coffee shops, parks, trails, dog parks, lake access, pet stores and hotels.
+- [Places by town](https://lanierleash.com/dog-friendly/)
+""" + "".join(f"- [Dog-friendly places in {t}, GA](https://lanierleash.com/dog-friendly/{slug(t)}/)\n" for t in tw) + """
+## Events
+- [Dog events calendar](https://lanierleash.com/events/): yappy hours, adoption days, pet photos and other dog-friendly events, each with the dog rule and a source link.
+- [Calendar feed (iCal)](https://lanierleash.com/events.ics)
+
+## Dog services
+- [Low-cost vet care and emergency vets](https://lanierleash.com/vet-care/)
+- [Groomers, trainers, daycare and boarding](https://lanierleash.com/services/)
+- [Shelters and rescues to adopt or foster](https://lanierleash.com/adopt/)
+- [Lost and found pets board](https://lanierleash.com/lost-found/)
+
+## About
+- [About Lanier Leash and how we check rules](https://lanierleash.com/about/)
+- [Owner tips: heat, ticks, lake safety](https://lanierleash.com/tips/)
+- [This week's email](https://lanierleash.com/issue/)
+- [Sitemap](https://lanierleash.com/sitemap.xml)
+"""
+    (ROOT / "llms.txt").write_text(LLMS, encoding="utf-8"); print("llms.txt")
     (ROOT / "data/vet-ids.json").write_text(json.dumps(vet_ids()), encoding="utf-8")
     print("vet ids", len(vet_ids()))
     f = ROOT / "index.html"; s = f.read_text(encoding="utf-8")

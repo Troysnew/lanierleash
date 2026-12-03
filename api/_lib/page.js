@@ -10,7 +10,7 @@ export const FOOTER = `<footer>
       <a class="brand" href="/" aria-label="Lanier Leash home"><img class="mark" src="/img/icons/lanier-leash-emblem-96.webp" alt="" width="46" height="46"><span class="wm"><b>Lanier<i>Leash</i></b></span></a>
       <p style="margin-top:14px;max-width:36ch">A free weekly email of dog events and dog-friendly places around Cumming, Lake Lanier and north metro Atlanta.</p>
     </div>
-    <div><h4>Explore</h4><ul><li><a href="/events/">Events</a></li><li><a href="/places/">Places</a></li><li><a href="/pack/">The pack</a></li><li><a href="/dog-of-the-month/">Dog of the Month</a></li><li><a href="/lost-found/">Lost &amp; found</a></li><li><a href="/issue/">This week's email</a></li></ul></div>
+    <div><h4>Explore</h4><ul><li><a href="/events/">Events</a></li><li><a href="/places/">Places</a></li><li><a href="/dog-friendly/">Places by town</a></li><li><a href="/pack/">The pack</a></li><li><a href="/dog-of-the-month/">Dog of the Month</a></li><li><a href="/lost-found/">Lost &amp; found</a></li><li><a href="/issue/">This week's email</a></li></ul></div>
     <div><h4>Help</h4><ul><li><a href="/adopt/">Adopt or foster</a></li><li><a href="/vet-care/">Low-cost vet care</a></li><li><a href="/services/">Groomers &amp; trainers</a></li><li><a href="/tips/">Owner tips</a></li><li><a href="/places/#how-we-check">How we check</a></li></ul></div>
     <div><h4>Lanier Leash</h4><ul><li><a href="/#top">Join free</a></li><li><a href="/about/">About</a></li><li><a href="/advertise/">Advertise</a></li><li><a href="/submit/">Send us something</a></li><li><a href="/manage/">Manage your email</a></li><li><a href="/privacy/">Privacy</a></li></ul></div>
   </div>
@@ -24,6 +24,10 @@ export function navLinks(cur) { const t = CUR[cur]; return t ? NAV.replace(t + "
 
 export function shell({ title, description, path, body, head = "", scripts = "", current = "", image = "/img/hero.jpg", noindex = false }) {
   const url = siteUrl() + path, cur = (k) => (current === k ? ' aria-current="true"' : "");
+  // Keep titles and descriptions to what search results show (about 60 and 160 characters).
+  if (title.length > 62 && title.endsWith(" · Lanier Leash")) title = title.slice(0, -15);
+  if (description.length > 160) description = description.replace(/\s*Checked [A-Z][a-z]+ \d+, \d{4}\.$/, "");
+  if (description.length > 160) description = description.slice(0, 157).replace(/[\s,;:.-]+\S*$/, "") + "…";
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -36,6 +40,7 @@ export function shell({ title, description, path, body, head = "", scripts = "",
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${esc(url)}">
 <meta property="og:image" content="${esc(siteUrl() + image)}">
+<meta property="og:site_name" content="Lanier Leash"><meta property="og:type" content="website">${/twitter:card/.test(head) ? "" : '<meta name="twitter:card" content="summary_large_image">'}
 <meta name="theme-color" content="#0B3A5B">
 ${noindex ? '<meta name="robots" content="noindex">\n' : ""}<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">

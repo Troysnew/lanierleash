@@ -1,0 +1,49 @@
+# Lanier Leash
+
+> A free local guide to dog-friendly places and events around Cumming, Lake Lanier and north metro Atlanta, Georgia. Every place lists its dog rule, where the rule came from, and the date it was last checked. A free email goes out every Thursday with the weekend's dog events near the reader's ZIP.
+
+Coverage: Forsyth, Hall, Dawson, north Gwinnett, north Fulton and nearby parts of Cherokee and Lumpkin counties. Run from Cumming, GA. Contact: hello@lanierleash.com.
+
+How the dog rules are labeled:
+- Official rule: posted on the place's own website or by the agency that runs it.
+- Venue confirmed: the business or park told us directly.
+- Readers say yes: enough readers reported visiting with their dog.
+- Unconfirmed: only found on a third-party site; call ahead.
+- Dogs not allowed: listed so people don't make the drive.
+
+## Places
+- [All dog-friendly places with a map](https://lanierleash.com/places/): restaurants, breweries, wineries, coffee shops, parks, trails, dog parks, lake access, pet stores and hotels.
+- [Places by town](https://lanierleash.com/dog-friendly/)
+- [Dog-friendly places in Cumming, GA](https://lanierleash.com/dog-friendly/cumming/)
+- [Dog-friendly places in Roswell, GA](https://lanierleash.com/dog-friendly/roswell/)
+- [Dog-friendly places in Alpharetta, GA](https://lanierleash.com/dog-friendly/alpharetta/)
+- [Dog-friendly places in Gainesville, GA](https://lanierleash.com/dog-friendly/gainesville/)
+- [Dog-friendly places in Dahlonega, GA](https://lanierleash.com/dog-friendly/dahlonega/)
+- [Dog-friendly places in Buford, GA](https://lanierleash.com/dog-friendly/buford/)
+- [Dog-friendly places in Lawrenceville, GA](https://lanierleash.com/dog-friendly/lawrenceville/)
+- [Dog-friendly places in Suwanee, GA](https://lanierleash.com/dog-friendly/suwanee/)
+- [Dog-friendly places in Duluth, GA](https://lanierleash.com/dog-friendly/duluth/)
+- [Dog-friendly places in Flowery Branch, GA](https://lanierleash.com/dog-friendly/flowery-branch/)
+- [Dog-friendly places in Dawsonville, GA](https://lanierleash.com/dog-friendly/dawsonville/)
+- [Dog-friendly places in Woodstock, GA](https://lanierleash.com/dog-friendly/woodstock/)
+- [Dog-friendly places in Canton, GA](https://lanierleash.com/dog-friendly/canton/)
+- [Dog-friendly places in Ball Ground, GA](https://lanierleash.com/dog-friendly/ball-ground/)
+- [Dog-friendly places in Sandy Springs, GA](https://lanierleash.com/dog-friendly/sandy-springs/)
+- [Dog-friendly places in Johns Creek, GA](https://lanierleash.com/dog-friendly/johns-creek/)
+- [Dog-friendly places in Braselton, GA](https://lanierleash.com/dog-friendly/braselton/)
+
+## Events
+- [Dog events calendar](https://lanierleash.com/events/): yappy hours, adoption days, pet photos and other dog-friendly events, each with the dog rule and a source link.
+- [Calendar feed (iCal)](https://lanierleash.com/events.ics)
+
+## Dog services
+- [Low-cost vet care and emergency vets](https://lanierleash.com/vet-care/)
+- [Groomers, trainers, daycare and boarding](https://lanierleash.com/services/)
+- [Shelters and rescues to adopt or foster](https://lanierleash.com/adopt/)
+- [Lost and found pets board](https://lanierleash.com/lost-found/)
+
+## About
+- [About Lanier Leash and how we check rules](https://lanierleash.com/about/)
+- [Owner tips: heat, ticks, lake safety](https://lanierleash.com/tips/)
+- [This week's email](https://lanierleash.com/issue/)
+- [Sitemap](https://lanierleash.com/sitemap.xml)

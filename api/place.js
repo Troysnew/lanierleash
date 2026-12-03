@@ -5,6 +5,7 @@ import { miles, fmtMi } from "./_lib/content.js";
 import { esc } from "./_lib/templates.js";
 import { shell, sendHtml } from "./_lib/page.js";
 import { siteUrl, log } from "./_lib/util.js";
+import { towns, baseTown } from "./town.js";
 import PHOTOS from "../data/place-photos.json" with { type: "json" };
 import AFF from "../data/affiliates.json" with { type: "json" };
 
@@ -49,6 +50,7 @@ export default async function handler(req, res) {
   const near = hasLL ? places.filter((x) => x.id !== p.id && x.status !== "nodogs" && x.lat !== "" && x.lng !== "")
     .map((x) => ({ ...x, mi: miles({ lat: +p.lat, lng: +p.lng }, x.lat, x.lng) })).filter((x) => x.mi != null && x.mi <= 15).sort((a, z) => a.mi - z.mi) : [];
   const sameKind = near.filter((x) => x.category === p.category).slice(0, 4);
+  const town = towns(places).find((t) => t.name === baseTown(p.town));
   const other = near.filter((x) => x.category !== p.category && !sameKind.includes(x)).slice(0, 4);
   const nearCard = (x) => `<a class="nearby" href="/places/${encodeURIComponent(x.id)}/"><span class="cat cb">${catBadge(x.category)}</span><span><b>${esc(x.name)}</b><small>${esc((CATS[x.category] || CATS.park).short)} · ${esc(x.town)} · ${x.mi < 0.1 ? "next door" : fmtMi(x.mi) + " away"}</small></span></a>`;
 
@@ -73,8 +75,8 @@ export default async function handler(req, res) {
   };
 
   const body = `<section class="page-hero placehero"><div class="wrap">
-  <p class="crumbs"><a href="/places/">Places</a> › <a href="/places/?cat=${p.category}">${esc(c.label)}</a></p>
-  <span class="eyebrow">${ic(ICON[p.category] || "i-park")} <a href="/places/?cat=${p.category}">${esc(c.short)}</a> · <a href="/places/?q=${encodeURIComponent((p.town || "").split(" (")[0])}">${esc(p.town)}</a></span>
+  <p class="crumbs"><a href="/places/">Places</a> › ${town ? `<a href="/dog-friendly/${town.slug}/">${esc(town.name)}</a>` : `<a href="/places/?cat=${p.category}">${esc(c.label)}</a>`}</p>
+  <span class="eyebrow">${ic(ICON[p.category] || "i-park")} <a href="/places/?cat=${p.category}">${esc(c.short)}</a> · <a href="${town ? `/dog-friendly/${town.slug}/` : `/places/?q=${encodeURIComponent((p.town || "").split(" (")[0])}`}">${esc(p.town)}</a></span>
   <h1>${esc(p.name)}</h1>
   ${p.address ? `<p class="lede addr">${ic("u-pin")}<a href="${esc(maps(p))}" target="_blank" rel="noopener">${esc(p.address)}</a></p>` : ""}
 </div></section>
@@ -115,6 +117,7 @@ export default async function handler(req, res) {
     <p class="note">${isNo ? "" : "Dog rules change, so a quick call ahead never hurts. "}<a href="${esc(fix)}">Something wrong or out of date?</a>${isNo ? "" : ` Own this place? <a href="/submit/?type=claim&amp;business=${encodeURIComponent(p.name)}">Claim the listing</a> to update it.`}</p>
     ${sameKind.length ? `<h2 class="h2s">More ${esc(c.label.toLowerCase())} nearby</h2><div class="nearlist">${sameKind.map(nearCard).join("")}</div>` : ""}
     ${other.length ? `<h2 class="h2s">Also near here</h2><div class="nearlist">${other.map(nearCard).join("")}</div>` : ""}
+    ${town ? `<p class="note"><a href="/dog-friendly/${town.slug}/">All ${town.places.length} dog-friendly places in ${esc(town.name)}</a> · <a href="/dog-friendly/">Browse by town</a></p>` : ""}
   </div>
   <aside>
     ${hasLL ? `<div class="mapbox small"><div id="map" role="region" aria-label="Map of ${esc(p.name)}"></div></div>` : ""}
@@ -128,7 +131,8 @@ export default async function handler(req, res) {
 <script>(function(){if(!window.L||!window.L.map)return;var ll=[${+p.lat},${+p.lng}];var m=window.L.map("map",{scrollWheelZoom:false}).setView(ll,14);
 window.L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(m);
 window.L.marker(ll,{icon:window.L.divIcon({className:"",html:'<div class="pin ${isNo ? "nodogs" : p.category}"></div>',iconSize:[30,30],iconAnchor:[15,30]})}).addTo(m);})();</script>` : "";
-  const head = `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>`;
+  const crumbs = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Places", item: `${siteUrl()}/places/` }, ...(town ? [{ "@type": "ListItem", position: 2, name: town.name, item: `${siteUrl()}/dog-friendly/${town.slug}/` }] : []), { "@type": "ListItem", position: town ? 3 : 2, name: p.name, item: `${siteUrl()}/places/${p.id}/` }] };
+  const head = [ld, crumbs].map((x) => `<script type="application/ld+json">${JSON.stringify(x).replace(/</g, "\\u003c")}</script>`).join("\n");
   return sendHtml(res, 200, shell({ title, description, path: `/places/${p.id}/`, image: ph ? `/img/places/${ph.file}` : undefined, body, head, scripts: scripts + fbScript, current: "places" }));
 }
 

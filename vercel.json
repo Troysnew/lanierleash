@@ -123,6 +123,22 @@
       "destination": "/api/event?id=:id"
     },
     {
+      "source": "/dog-friendly",
+      "destination": "/api/town"
+    },
+    {
+      "source": "/dog-friendly/",
+      "destination": "/api/town"
+    },
+    {
+      "source": "/dog-friendly/:town([a-z0-9-]+)",
+      "destination": "/api/town?town=:town"
+    },
+    {
+      "source": "/dog-friendly/:town([a-z0-9-]+)/",
+      "destination": "/api/town?town=:town"
+    },
+    {
       "source": "/places/:id([a-z0-9-]+)",
       "destination": "/api/place?id=:id"
     },

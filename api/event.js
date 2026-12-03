@@ -122,7 +122,7 @@ export default async function handler(req, res) {
   const plCard = (p) => `<a class="nearby" href="/places/${encodeURIComponent(p.id)}/"><span class="cat cb">${catBadge(p.category)}</span><span><b>${esc(p.name)}</b><small>${esc((CATS[p.category] || CATS.park).short)} · ${p.mi < 0.1 ? "steps away" : fmtMi(p.mi) + " away"}</small></span></a>`;
   const where = [e.venue, e.town].filter(Boolean).join(", ");
   const title = `${e.title} · ${when.replace(/^\w+, /, "")}${e.town ? " · " + e.town : ""} · Lanier Leash`;
-  const venueInTitle = e.venue && e.title.toLowerCase().includes(e.venue.toLowerCase());
+  const venueInTitle = e.venue && e.title.toLowerCase().includes(e.venue.split(/[,(]/)[0].trim().toLowerCase());
   const description = `${e.title}${where ? (venueInTitle ? (e.town ? " in " + e.town : "") : " at " + where) : ""}, ${when}. ${e.dog_rule ? "Dogs: " + e.dog_rule + "." : ""}`.trim();
   const fix = `/submit/?type=fix&listing=${encodeURIComponent(e.title + " (" + e.date + ")")}&ref=${encodeURIComponent("event:" + id)}`;
 

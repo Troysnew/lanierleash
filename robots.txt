@@ -2,4 +2,23 @@ User-agent: *
 Disallow: /admin/
 Disallow: /api/
 Allow: /api/place
+Disallow: /manage/
+Disallow: /my-events/
+
+# AI search and assistants are welcome to read and cite the public guide.
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+Disallow: /admin/
+Disallow: /api/
+Disallow: /manage/
+Disallow: /my-events/
+
 Sitemap: https://lanierleash.com/sitemap.xml
